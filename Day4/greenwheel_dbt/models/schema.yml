@@ -1,0 +1,69 @@
+version: 2
+
+sources:
+  - name: greenwheel
+    description: "Seeded source data for the GreenWheel project."
+    schema: public
+    tables:
+      - name: raw_users
+        description: "Raw users seed file."
+      - name: raw_bikes
+        description: "Raw bikes seed file."
+      - name: raw_trips
+        description: "Raw trips seed file."
+
+models:
+  - name: stg_users
+    description: "Staging model for users with normalized casing."
+    columns:
+      - name: user_id
+        description: "Unique identifier for each user."
+        tests:
+          - not_null
+          - unique
+      - name: user_name
+        description: "User name converted to uppercase."
+      - name: email
+        description: "User email converted to lowercase."
+      - name: created_at
+        description: "Timestamp when the user was created."
+
+  - name: stg_bikes
+    description: "Staging model for bikes with bike_model renamed."
+    columns:
+      - name: bike_id
+        description: "Unique identifier for each bike."
+        tests:
+          - not_null
+          - unique
+      - name: bike_model
+        description: "Bike model name from the raw source."
+      - name: rental_price
+        description: "Rental price for the bike."
+      - name: status
+        description: "Current status of the bike."
+
+  - name: fct_bike_usage
+    description: "Fact table of bike usage including total cost and minutes per bike."
+    columns:
+      - name: trip_id
+        description: "Unique identifier for each trip."
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: "User identifier for the trip."
+      - name: bike_id
+        description: "Bike identifier for the trip."
+      - name: bike_model
+        description: "Bike model from the bike staging model."
+      - name: trip_cost
+        description: "Cost of the trip."
+      - name: trip_minutes
+        description: "Trip duration converted to minutes."
+      - name: total_cost_per_bike
+        description: "Total cost accumulated for the bike across trips."
+      - name: total_minutes_per_bike
+        description: "Total minutes ridden for the bike across trips."
+      - name: trip_at
+        description: "Timestamp when the trip occurred."
