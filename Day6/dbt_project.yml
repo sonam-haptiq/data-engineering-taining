@@ -1,0 +1,17 @@
+name: 'day6_dividend_analysis'
+version: '1.0.0'
+profile: 'greenwheel_dbt'
+model-paths: ['models']
+analysis-paths: ['analyses']
+test-paths: ['tests']
+seed-paths: ['seeds']
+macro-paths: ['macros']
+snapshot-paths: ['snapshots']
+
+clean-targets:
+  - 'target'
+  - 'dbt_packages'
+
+models:
+  day6_dividend_analysis:
+    +materialized: table
