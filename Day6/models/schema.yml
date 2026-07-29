@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: stocks
+    description: Dividend history source data used by the stock dividend analysis models.
+    schema: public
+    tables:
+      - name: stg_dividend_history
+        description: Source table containing dividend events and price information.
+
+models:
+  - name: fct_top_dividend_tickers
+    description: Five-year dividend history for the two strongest dividend consistency performers.
+    columns:
+      - name: event_id
+        description: Unique event identifier.
+        tests:
+          - not_null
+          - unique
+      - name: ticker
+        description: Stock ticker symbol.
+        tests:
+          - not_null
+      - name: trade_date
+        description: Dividend event date.
+        tests:
+          - not_null
+      - name: dividend_amount
+        description: Dividend paid on the ex-dividend date.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true

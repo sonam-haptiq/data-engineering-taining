@@ -1,0 +1,21 @@
+version: 2
+
+unit_tests:
+  - name: top_two_tickers_are_selected
+    description: Verifies that only the best two tickers remain in the output.
+    model: fct_top_dividend_tickers
+    given:
+      - input: ref('stg_dividend_history')
+        rows:
+          - {ticker: 'AAPL', trade_date: '2024-01-02', close_price: 180.00, prev_close_price: 181.20, open_price: 181.00, ex_dividend: true, dividend_amount: 0.24}
+          - {ticker: 'AAPL', trade_date: '2023-01-03', close_price: 175.00, prev_close_price: 176.20, open_price: 176.10, ex_dividend: true, dividend_amount: 0.22}
+          - {ticker: 'MSFT', trade_date: '2024-02-01', close_price: 410.00, prev_close_price: 411.10, open_price: 411.00, ex_dividend: true, dividend_amount: 0.75}
+          - {ticker: 'MSFT', trade_date: '2023-02-02', close_price: 405.00, prev_close_price: 406.10, open_price: 406.00, ex_dividend: true, dividend_amount: 0.68}
+          - {ticker: 'TSLA', trade_date: '2024-03-01', close_price: 190.00, prev_close_price: 195.00, open_price: 193.00, ex_dividend: true, dividend_amount: 0.10}
+          - {ticker: 'TSLA', trade_date: '2023-03-02', close_price: 185.00, prev_close_price: 190.00, open_price: 187.00, ex_dividend: true, dividend_amount: 0.12}
+    expect:
+      rows:
+        - {ticker: 'AAPL', trade_date: '2023-01-03'}
+        - {ticker: 'AAPL', trade_date: '2024-01-02'}
+        - {ticker: 'MSFT', trade_date: '2023-02-02'}
+        - {ticker: 'MSFT', trade_date: '2024-02-01'}
